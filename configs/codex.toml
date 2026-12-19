@@ -1,0 +1,3 @@
+[mcp_servers.unified-doc-mcp]
+command = "unified-doc-mcp"
+tool_timeout_sec = 120

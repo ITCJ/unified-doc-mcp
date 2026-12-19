@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "unified-doc-mcp": {
+      "command": "unified-doc-mcp",
+      "args": []
+    }
+  }
+}

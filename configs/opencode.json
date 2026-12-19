@@ -1,0 +1,11 @@
+{
+  "mcp": {
+    "unified-doc-mcp": {
+      "type": "local",
+      "command": [
+        "unified-doc-mcp"
+      ],
+      "timeout": 120000
+    }
+  }
+}
