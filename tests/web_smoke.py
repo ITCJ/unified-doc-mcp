@@ -198,11 +198,30 @@ if __name__ == "__main__":
             [sys.executable, "-m", "unified_doc_mcp.web.bridge", "serve"], env=env
         )
         try:
-            for _ in range(100):
-                if (state / "keys.json").exists():
-                    break
-                time.sleep(0.05)
-            asyncio.run(test(env, f"http://127.0.0.1:{port}", state, broker))
+            deadline = time.monotonic() + 45
+            base = f"http://127.0.0.1:{port}"
+            while time.monotonic() < deadline:
+                if broker.poll() is not None:
+                    raise RuntimeError(f"Bridge exited with status {broker.returncode}")
+                try:
+                    keys = json.loads((state / "keys.json").read_text())
+                    req = Request(
+                        base + "/status",
+                        b"{}",
+                        {
+                            "X-WPS-Key": keys["client"],
+                            "Content-Type": "application/json",
+                        },
+                    )
+                    with urlopen(req, timeout=1) as response:
+                        if json.load(response).get("pairing_version") == 1:
+                            break
+                except (OSError, ValueError):
+                    pass
+                time.sleep(0.1)
+            else:
+                raise RuntimeError("Bridge did not become ready within 45 seconds")
+            asyncio.run(test(env, base, state, broker))
         finally:
             broker.terminate()
             broker.wait()
