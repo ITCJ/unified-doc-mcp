@@ -4,6 +4,7 @@
 [![CI](https://github.com/ITCJ/unified-doc-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/ITCJ/unified-doc-mcp/actions/workflows/test.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
 
+[![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-安装脚本-168253)](https://greasyfork.org/zh-CN/scripts/611806-unified-doc-mcp-wps)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-安装脚本管理器-2563eb)](https://scriptcat.org/)
 [![WPS](https://img.shields.io/badge/WPS-公开脚本_3.0-168253)](https://github.com/ITCJ/unified-doc-mcp/releases/latest/download/unified-doc-mcp.user.js)
 [![Pairing](https://img.shields.io/badge/本机配对-使用指南-555)](#网页-wps)
@@ -89,7 +90,7 @@ wps-web-bridge status
 3. 等待排版完成。status 的 browsers 列出已配对浏览器的短 ID，paired_documents 关联在线文件和浏览器。也可以用 MCP 的 wps_status 查看 documents 和 titles。标题可能重复，调用时用 document 指定文件 ID。
 4. 同一浏览器之后无需重新配对。新文件仍要单独允许。通过脚本菜单「切换当前文档连接」断开单个文档，或用 `wps-web-bridge revoke BROWSER_ID` 撤销整个浏览器的公开版配对。每个文件建议只打开一个编辑标签。断开后在线列表最多延迟 20 秒更新。
 
-可以直接分发发行附件 `unified-doc-mcp.user.js`，或从上方公开脚本链接查看源码并打开 Raw 安装。默认端口下本机安装地址为 `http://127.0.0.1:18743/unified-doc-mcp.user.js`。所有入口使用同一份脚本。尚未在 Greasy Fork 上架。其他脚本管理器未经实机验证。
+可以直接分发发行附件 `unified-doc-mcp.user.js`，或从上方公开脚本链接查看源码并打开 Raw 安装。默认端口下本机安装地址为 `http://127.0.0.1:18743/unified-doc-mcp.user.js`。所有入口使用同一份脚本。也可通过 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/611806-unified-doc-mcp-wps) 安装脚本。其他脚本管理器未经实机验证。
 
 从 2.0 升级时覆盖同名脚本并刷新已保存的页面。保留脚本管理器内已有的逐文件选择，旧版自动绑定的文件可能需要重新点一次允许。旧版已安装脚本能暂时连接，但不再生成带密钥的脚本。旧命令 pair 也返回公开版。旧版凭据不受新版 revoke 管理，迁移后请停用旧脚本。
 
